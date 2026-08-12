@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background antialiased min-h-screen selection:bg-primary/30 selection:text-primary overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-variant rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-outline;
+  }
+}
+
+@layer components {
+  /* New Stitch Utilities */
+  .glass-panel {
+      background: rgba(30, 30, 32, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .text-gradient {
+      background: linear-gradient(135deg, #abc9ec 0%, #e2b6ff 50%, #abc9ec 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+  }
+  .bg-gradient-iridescent {
+      background: linear-gradient(135deg, rgba(171, 201, 236, 0.2) 0%, rgba(226, 182, 255, 0.2) 50%, rgba(171, 201, 236, 0.2) 100%);
+  }
+  .chart-area-fill {
+      background: linear-gradient(180deg, rgba(171, 201, 236, 0.3) 0%, rgba(226, 182, 255, 0.05) 70%, rgba(18, 19, 21, 0) 100%);
+  }
+  .smooth-curve {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 2s ease-out forwards;
+  }
+  @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+  }
+
+  /* Keep Old Utilities just in case some aren't migrated immediately */
+  .glass-card {
+    @apply bg-surface-container-low border border-white/[0.06] rounded-xl backdrop-blur-sm;
+    @apply transition-all duration-300 ease-out;
+  }
+  .glass-card:hover {
+    @apply border-white/[0.1] shadow-lg;
+    transform: translateY(-1px);
+  }
+  .glass-card-static {
+    @apply bg-surface-container-low border border-white/[0.06] rounded-xl backdrop-blur-sm;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium;
+    @apply text-on-surface-variant transition-all duration-200;
+  }
+  .sidebar-link:hover {
+    @apply text-on-surface bg-surface-container;
+  }
+  .sidebar-link.active {
+    @apply text-primary bg-gradient-to-r from-primary/20 to-secondary/20;
+    @apply border border-primary/20;
+  }
+  .page-enter {
+    @apply animate-fade-in;
+  }
+}

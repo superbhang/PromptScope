@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quality Scoring - LLM Observatory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#43617f",
+                        "secondary-fixed": "#f3daff",
+                        "tertiary-container": "#cca26d",
+                        "on-primary-container": "#21405c",
+                        "inverse-surface": "#e3e2e5",
+                        "inverse-on-surface": "#2f3033",
+                        "surface-container": "#1e2022",
+                        "on-secondary-fixed": "#2f004d",
+                        "primary-container": "#8eaccd",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#daa2ff",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#cfe5ff",
+                        "on-tertiary-container": "#55380c",
+                        "surface-container-lowest": "#0d0e10",
+                        "error-container": "#93000a",
+                        "tertiary": "#ebbf87",
+                        "secondary-fixed-dim": "#e2b6ff",
+                        "secondary-container": "#672b92",
+                        "on-primary-fixed": "#001d33",
+                        "primary-fixed-dim": "#abc9ec",
+                        "on-tertiary": "#452b01",
+                        "secondary": "#e2b6ff",
+                        "background": "#121315",
+                        "surface-bright": "#38393b",
+                        "surface-dim": "#121315",
+                        "on-secondary": "#4c0677",
+                        "primary": "#abc9ec",
+                        "on-background": "#e3e2e5",
+                        "outline": "#8d9198",
+                        "on-surface": "#e3e2e5",
+                        "on-primary": "#11324e",
+                        "surface-container-high": "#292a2c",
+                        "tertiary-fixed-dim": "#ebbf87",
+                        "surface-variant": "#343537",
+                        "on-primary-fixed-variant": "#2b4966",
+                        "surface": "#121315",
+                        "surface-container-highest": "#343537",
+                        "on-surface-variant": "#c3c7ce",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-secondary-fixed-variant": "#64288f",
+                        "surface-container-low": "#1a1c1e",
+                        "on-tertiary-fixed-variant": "#5f4115",
+                        "outline-variant": "#43474d",
+                        "surface-tint": "#abc9ec",
+                        "on-error-container": "#ffdad6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "sidebar-width": "280px",
+                        "sidebar-collapsed": "72px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-gap": "12px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "kpi-display": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["26px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "500" }],
+                        "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "500" }],
+                        "kpi-display": ["40px", { lineHeight: "1", letterSpacing: "-0.03em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: #121315;
+            color: #e3e2e5;
+        }
+        .glass-panel {
+            background-color: #1e2022;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-overlay {
+            backdrop-filter: blur(20px);
+            background-color: rgba(30, 30, 32, 0.8);
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px 10px rgba(171, 201, 236, 0.1);
+        }
+        
+        /* Star Rating Hover Effects */
+        .star-rating .material-symbols-outlined:hover ~ .material-symbols-outlined {
+            color: #43474d; /* outline-variant */
+            font-variation-settings: 'FILL' 0;
+        }
+        .star-rating:hover .material-symbols-outlined {
+            color: #ebbf87; /* tertiary */
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background dark:bg-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-6 fixed left-0 top-0 w-sidebar-width transition-all duration-300 border-r border-white/5 bg-surface dark:bg-surface z-50">
+<div class="px-gutter mb-8">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-lg object-cover" data-alt="A minimalist, glowing blue geometric logo representing an AI observatory, set against a dark deep space background. The logo consists of sharp, precise vectors forming a stylized eye or network node. The lighting is soft and ethereal, emitting a sense of advanced intelligence and enterprise-grade technology. The overall mood is cool, calm, and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOfPWRkrg-i9tboGTM4TrZzCOfW_zVKr3eT3febCr2bsed_KB2T0C54uY8yXuNwdY6JjpuBgXczBzIRfn1qgIghYBKR3GpTdrUf_mQegSNKMNw9MXx-6rJ0veusxPZw2SWUWHuEbFPkPW11Yozy1cQW_iTASBE0S6Cy_79YeDVjL9THiyQPvT9I4dMGB7O0dVaxNcKRHqpAvXS2QfFDoF7qXZ2neXw91zMS6XDr_C622xgi-jjRE5"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">Observatory</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Intelligence</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span>Observatory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>Synthetics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>Workflows</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 bg-gradient-to-r from-primary/20 to-secondary/20 text-primary dark:text-primary rounded-full px-4 py-2 mx-2 border border-white/10 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats" data-weight="fill" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-semibold">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-gutter space-y-4">
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary font-bold py-3 px-4 rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 ai-glow">
+<span>Upgrade to Pro</span>
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+</button>
+<div class="border-t border-white/5 pt-4">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-2 py-2 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm">Documentation</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-2 py-2 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width h-full w-full">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/5 h-16 flex justify-between items-center px-gutter">
+<div class="flex items-center gap-6">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex font-headline-md text-headline-md font-black text-on-surface dark:text-on-surface items-center gap-2">
+                     PromptScope
+                </div>
+<nav class="hidden md:flex gap-6 ml-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase" href="#">Models</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase" href="#">Datasets</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-sm text-label-sm uppercase active:opacity-70" href="#">Evaluation</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-white/5 border border-white/10 rounded-full py-1.5 pl-9 pr-4 text-sm text-on-surface focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all w-64 placeholder:text-on-surface-variant" placeholder="Search prompts..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hidden sm:flex bg-gradient-to-r from-primary to-primary-fixed text-on-primary font-label-sm text-label-sm py-2 px-4 rounded-full hover:opacity-90 transition-opacity items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Analysis
+                </button>
+<img class="w-8 h-8 rounded-full border border-white/10 object-cover ml-2" data-alt="A professional headshot of a user avatar, featuring a confident individual in minimalist tech attire, softly lit against a dark studio background with subtle neon blue edge lighting. The portrait exudes competence and aligns perfectly with the deep space, glassmorphism aesthetic of the enterprise intelligence platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAiRsp7SBCxspSCqUfcMr3jQ6F-yK4aGe0LtaowuT5mxU5MZccBHzLptvsi0fDNu1A_-bjxcGaOHI8L2eIibKSqCkgUW6g6kgKoFKSd3pep_z3V5gkMY6OOVFT_0u5GLQwtiSTzsxQXnHi2CYs7oAJDWnLeePSO5II77rSybIiyw5E5LcoX7nLJaVRt3sggNzarUTjF3lbz_Q86ERw_TyMx7JZck9d_Ld6xi71NJFPJoF68hsOuJIS"/>
+</div>
+</header>
+<!-- Main Scrollable Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-gutter">
+<div class="max-w-container-max mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-on-surface mb-2">Quality Scoring</h2>
+<p class="text-on-surface-variant">Evaluate and refine LLM outputs for Dataset: <span class="text-primary">Q3_Customer_Support_Logs</span></p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-full border border-white/10 bg-transparent hover:bg-surface-container text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-4 py-2 rounded-full bg-surface-container border border-white/10 text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-2 hover:bg-surface-bright">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- KPI Summary Column -->
+<div class="lg:col-span-3 space-y-6">
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-primary to-transparent"></div>
+<div class="relative z-10">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Average Quality Score</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-kpi-display text-kpi-display text-on-surface">84.2</span>
+<span class="text-primary font-body-md text-sm">/ 100</span>
+</div>
+<div class="mt-4 h-8 w-full bg-surface-container-low rounded-full overflow-hidden relative border border-white/5">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary to-secondary w-[84%] opacity-80"></div>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10 flex flex-col gap-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Response Distribution</h3>
+<div class="flex justify-between items-center text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span>Excellent (90+)</span>
+<span class="text-on-surface">42%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>Good (70-89)</span>
+<span class="text-on-surface">38%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-outline"></span>Needs Work (&lt;70)</span>
+<span class="text-on-surface-variant">20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Evaluation Table / Stream Column -->
+<div class="lg:col-span-9 space-y-6">
+<!-- Eval Item 1 -->
+<div class="glass-panel rounded-xl overflow-hidden hover:border-primary/30 transition-colors">
+<div class="p-6 border-b border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-[10px] uppercase border border-primary/20">Prompt ID: #A92-F</span>
+<span class="text-on-surface-variant text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 2 mins ago</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-white/10 text-on-surface-variant hover:text-primary hover:bg-primary/10 cursor-pointer transition-colors" title="View Trace">
+<span class="material-symbols-outlined text-sm">route</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Prompt -->
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">chat_bubble</span> User Input
+                                        </h4>
+<div class="bg-surface-container-low p-4 rounded-lg border border-white/5 text-on-surface text-sm leading-relaxed">
+                                            "How do I reset my API key if I lost access to my primary email address but have backup codes?"
+                                        </div>
+</div>
+<!-- Response -->
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">smart_toy</span> LLM Output <span class="text-xs text-outline font-normal ml-auto">Model: GPT-4-Turbo</span>
+</h4>
+<div class="bg-surface p-4 rounded-lg border border-white/5 text-on-surface text-sm leading-relaxed">
+                                            If you've lost access to your primary email, you can use your backup codes. Go to the login page, click "Use Backup Code," and enter one of your saved codes. Once logged in, navigate to Settings &gt; Security to update your email address and generate a new API key.
+                                        </div>
+</div>
+</div>
+</div>
+<!-- Scoring Footer -->
+<div class="bg-surface-container-low px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<!-- Star Rating Component -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mr-2">Rate Quality:</span>
+<div class="flex star-rating cursor-pointer text-tertiary">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xl text-outline-variant">star</span>
+</div>
+</div>
+<!-- Thumbs Feedback -->
+<div class="flex items-center gap-2 border-l border-white/10 pl-6">
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-sm">thumb_up</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error/50 hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-sm">thumb_down</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-full border border-white/5">
+<span class="text-xs text-on-surface-variant">Auto-Score:</span>
+<span class="text-sm font-semibold text-tertiary">92/100</span>
+</div>
+<button class="bg-surface-container border border-white/10 text-on-surface hover:bg-surface-bright px-4 py-1.5 rounded-full font-label-sm text-label-sm transition-colors">
+                                        Submit Eval
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

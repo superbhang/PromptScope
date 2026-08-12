@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Reports - PromptScope</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#43617f",
+                      "secondary-fixed": "#f3daff",
+                      "tertiary-container": "#cca26d",
+                      "on-primary-container": "#21405c",
+                      "inverse-surface": "#e3e2e5",
+                      "inverse-on-surface": "#2f3033",
+                      "surface-container": "#1e2022",
+                      "on-secondary-fixed": "#2f004d",
+                      "primary-container": "#8eaccd",
+                      "on-tertiary-fixed": "#2a1800",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#daa2ff",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#cfe5ff",
+                      "on-tertiary-container": "#55380c",
+                      "surface-container-lowest": "#0d0e10",
+                      "error-container": "#93000a",
+                      "tertiary": "#ebbf87",
+                      "secondary-fixed-dim": "#e2b6ff",
+                      "secondary-container": "#672b92",
+                      "on-primary-fixed": "#001d33",
+                      "primary-fixed-dim": "#abc9ec",
+                      "on-tertiary": "#452b01",
+                      "secondary": "#e2b6ff",
+                      "background": "#121315",
+                      "surface-bright": "#38393b",
+                      "surface-dim": "#121315",
+                      "on-secondary": "#4c0677",
+                      "primary": "#abc9ec",
+                      "on-background": "#e3e2e5",
+                      "outline": "#8d9198",
+                      "on-surface": "#e3e2e5",
+                      "on-primary": "#11324e",
+                      "surface-container-high": "#292a2c",
+                      "tertiary-fixed-dim": "#ebbf87",
+                      "surface-variant": "#343537",
+                      "on-primary-fixed-variant": "#2b4966",
+                      "surface": "#121315",
+                      "surface-container-highest": "#343537",
+                      "on-surface-variant": "#c3c7ce",
+                      "tertiary-fixed": "#ffddb6",
+                      "on-secondary-fixed-variant": "#64288f",
+                      "surface-container-low": "#1a1c1e",
+                      "on-tertiary-fixed-variant": "#5f4115",
+                      "outline-variant": "#43474d",
+                      "surface-tint": "#abc9ec",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sidebar-width": "280px",
+                      "sidebar-collapsed": "72px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px",
+                      "stack-gap": "12px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "kpi-display": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "kpi-display": [
+                              "40px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .glass-panel {
+              background: rgba(30, 32, 34, 0.6);
+              backdrop-filter: blur(24px);
+              -webkit-backdrop-filter: blur(24px);
+              border: 1px solid rgba(255, 255, 255, 0.05);
+          }
+          
+          .ai-glow {
+              position: relative;
+          }
+          .ai-glow::before {
+              content: '';
+              position: absolute;
+              inset: -2px;
+              background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+              filter: blur(20px);
+              opacity: 0.15;
+              z-index: -1;
+              border-radius: inherit;
+          }
+
+          .gradient-text {
+            background: linear-gradient(90deg, #abc9ec 0%, #e2b6ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen overflow-hidden flex flex-col md:flex-row">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width transition-all duration-300 border-r border-white/5 bg-surface dark:bg-surface hidden md:flex flex-col py-6 z-50">
+<div class="px-6 mb-10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-background" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">Observatory</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-md text-body-md">Observatory</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-body-md text-body-md">Synthetics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+<a class="flex items-center gap-4 bg-gradient-to-r from-primary/20 to-secondary/20 text-primary dark:text-primary rounded-full px-4 py-2 mx-2 border border-white/10 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-body-md text-body-md font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full bg-surface-container-high hover:bg-surface-bright text-on-surface rounded-full py-2 px-4 border border-white/5 transition-colors font-body-md text-body-md flex items-center justify-center gap-2">
+<span>Upgrade to Pro</span>
+</button>
+</div>
+<nav class="flex flex-col gap-2 mt-auto border-t border-white/5 pt-4">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md text-body-md">Documentation</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 mx-2 rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width h-full relative">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/5 flex justify-between items-center h-16 px-gutter shrink-0">
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container rounded-full py-1.5 pl-10 pr-4 border border-white/5 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 text-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+<nav class="hidden lg:flex items-center gap-6 font-label-sm text-label-sm">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity" href="#">Models</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity" href="#">Datasets</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity" href="#">Evaluation</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-white/10 mx-2"></div>
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary-fixed rounded-full px-4 py-1.5 font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                    New Analysis
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-white/10 overflow-hidden ml-2">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A highly detailed close up portrait of a professional woman in a modern tech office environment. Deep blacks, bright whites, high contrast lighting, minimal aesthetic. 8k resolution, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW6_9viVVdQf_C5shWPZfe9JWq0bvX38pKp9GMVTm7V7PmfS_wKyLSueJ8dWpeI6os0LzVvBE0-LMIbzXg2XBwEXFSnRyFFq8PNuPsWLOH9E_Iac6Nk5tOc6KFP9NGV-2iZrBasqI1_ugXv-6CHIMry_dVuhRgLIatKEFtcFAjOzqn72m8iWBzJ3dsmTPgZDRt1L1qRIx-b2lJG6UpPhsqyrahnQHT2KB6FGgiETGN_xxLdb7Wdzh8"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-4 md:p-gutter relative">
+<div class="max-w-4xl mx-auto space-y-8 pb-24">
+<!-- Report Header & Generator Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/5">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-medium text-on-surface mb-2">Q3 Performance Synthesis</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Generated on Oct 24, 2023 • Document ID: PR-9921-A</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="glass-panel flex items-center rounded-full p-1 border border-white/5 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-surface-variant px-3 py-1">date_range</span>
+<div class="h-4 w-px bg-white/10"></div>
+<span class="font-body-md text-body-md px-3 py-1 text-on-surface">Last 90 Days</span>
+</div>
+<button class="ai-glow bg-surface-container-high hover:bg-surface-bright border border-white/10 rounded-full px-4 py-2 flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined gradient-text text-[18px]">auto_awesome</span>
+<span class="font-label-sm text-label-sm font-semibold gradient-text">AI Summary</span>
+</button>
+<button class="glass-panel rounded-full w-10 h-10 flex items-center justify-center hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-on-surface">download</span>
+</button>
+</div>
+</div>
+<!-- Report Document View -->
+<article class="glass-panel rounded-2xl p-8 md:p-12 space-y-10 relative overflow-hidden">
+<!-- Subtle background texture/glow inside report -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<!-- Executive Summary -->
+<section>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-4 flex items-center gap-3">
+<span class="w-1 h-6 bg-gradient-to-b from-primary to-secondary rounded-full"></span>
+                             Executive Summary
+                         </h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-4">
+                             The Q3 analysis indicates a <strong class="text-on-surface">14.2% increase in model accuracy</strong> across the primary language tasks, driven primarily by the recent integration of synthetic datasets. Latency has stabilized at an average of 42ms per request during peak load, well within the SLA parameters.
+                         </p>
+<div class="p-6 rounded-xl bg-gradient-to-r from-primary/5 to-secondary/5 border border-white/5 border-l-2 border-l-primary flex gap-4">
+<span class="material-symbols-outlined text-primary shrink-0">lightbulb</span>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                                 "Significant efficiency gains realized in parameter pruning phase two. Recommend scaling this approach to the secondary reasoning models in Q4."
+                             </p>
+</div>
+</section>
+<!-- Key Metrics (Bento style) -->
+<section>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-6 flex items-center gap-3">
+<span class="w-1 h-6 bg-gradient-to-b from-primary to-secondary rounded-full"></span>
+                            Core Metrics
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Metric 1 -->
+<div class="bg-surface-container rounded-xl p-5 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Avg Latency</span>
+<span class="material-symbols-outlined text-primary/70">speed</span>
+</div>
+<div class="font-kpi-display text-kpi-display text-on-surface mb-1">42<span class="text-headline-md text-on-surface-variant ml-1">ms</span></div>
+<div class="flex items-center gap-2">
+<span class="text-[12px] text-[#81C784] bg-[#4CAF50]/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> 8%
+                                     </span>
+<span class="text-[12px] text-on-surface-variant">vs last quarter</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container rounded-xl p-5 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Token Throughput</span>
+<span class="material-symbols-outlined text-secondary/70">data_usage</span>
+</div>
+<div class="font-kpi-display text-kpi-display text-on-surface mb-1">1.2<span class="text-headline-md text-on-surface-variant ml-1">B</span></div>
+<div class="flex items-center gap-2">
+<span class="text-[12px] text-[#81C784] bg-[#4CAF50]/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 22%
+                                    </span>
+<span class="text-[12px] text-on-surface-variant">vs last quarter</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container rounded-xl p-5 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Error Rate</span>
+<span class="material-symbols-outlined text-error/70">warning</span>
+</div>
+<div class="font-kpi-display text-kpi-display text-on-surface mb-1">0.04<span class="text-headline-md text-on-surface-variant ml-1">%</span></div>
+<div class="flex items-center gap-2">
+<span class="text-[12px] text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> 0%
+                                    </span>
+<span class="text-[12px] text-on-surface-variant">vs last quarter</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Analysis (Document Style) -->
+<section class="space-y-6">
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface flex items-center gap-3">
+<span class="w-1 h-6 bg-gradient-to-b from-primary to-secondary rounded-full"></span>
+                            In-Depth Analysis
+                        </h3>
+<div class="space-y-4">
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface">1. Dataset Quality Impact</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                The introduction of the 'Omega-7' synthetic dataset suite on August 15th directly correlates with a reduction in hallucination events during complex reasoning tasks. The data pipeline validation steps caught 94% of malformed inputs before processing, reducing edge-case failures.
+                            </p>
+</div>
+<div class="space-y-4">
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface">2. Resource Utilization</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                GPU allocation efficiency improved significantly following the deployment of dynamic batching protocols. Compute cost per 1M tokens decreased by $0.12.
+                            </p>
+<!-- Simple internal table representation -->
+<div class="mt-4 border border-white/5 rounded-lg overflow-hidden">
+<div class="grid grid-cols-3 bg-surface-container-highest p-3 border-b border-white/5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cluster</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Utilization</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Status</span>
+</div>
+<div class="grid grid-cols-3 p-3 border-b border-white/5 items-center">
+<span class="font-body-md text-body-md text-on-surface">Alpha-US-East</span>
+<span class="font-body-md text-body-md text-on-surface-variant">78%</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#4CAF50]/10 text-[#81C784] w-fit">Optimal</span>
+</div>
+<div class="grid grid-cols-3 p-3 items-center">
+<span class="font-body-md text-body-md text-on-surface">Beta-EU-West</span>
+<span class="font-body-md text-body-md text-on-surface-variant">62%</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#4CAF50]/10 text-[#81C784] w-fit">Optimal</span>
+</div>
+</div>
+</div>
+</section>
+<div class="pt-8 border-t border-white/5 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant/50">End of Report - PromptScope Analytics Engine</p>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body></html>

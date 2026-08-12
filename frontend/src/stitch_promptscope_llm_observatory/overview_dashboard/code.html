@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PromptScope - Overview Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#43617f",
+                        "secondary-fixed": "#f3daff",
+                        "tertiary-container": "#cca26d",
+                        "on-primary-container": "#21405c",
+                        "inverse-surface": "#e3e2e5",
+                        "inverse-on-surface": "#2f3033",
+                        "surface-container": "#1e2022",
+                        "on-secondary-fixed": "#2f004d",
+                        "primary-container": "#8eaccd",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#daa2ff",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#cfe5ff",
+                        "on-tertiary-container": "#55380c",
+                        "surface-container-lowest": "#0d0e10",
+                        "error-container": "#93000a",
+                        "tertiary": "#ebbf87",
+                        "secondary-fixed-dim": "#e2b6ff",
+                        "secondary-container": "#672b92",
+                        "on-primary-fixed": "#001d33",
+                        "primary-fixed-dim": "#abc9ec",
+                        "on-tertiary": "#452b01",
+                        "secondary": "#e2b6ff",
+                        "background": "#121315",
+                        "surface-bright": "#38393b",
+                        "surface-dim": "#121315",
+                        "on-secondary": "#4c0677",
+                        "primary": "#abc9ec",
+                        "on-background": "#e3e2e5",
+                        "outline": "#8d9198",
+                        "on-surface": "#e3e2e5",
+                        "on-primary": "#11324e",
+                        "surface-container-high": "#292a2c",
+                        "tertiary-fixed-dim": "#ebbf87",
+                        "surface-variant": "#343537",
+                        "on-primary-fixed-variant": "#2b4966",
+                        "surface": "#121315",
+                        "surface-container-highest": "#343537",
+                        "on-surface-variant": "#c3c7ce",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-secondary-fixed-variant": "#64288f",
+                        "surface-container-low": "#1a1c1e",
+                        "on-tertiary-fixed-variant": "#5f4115",
+                        "outline-variant": "#43474d",
+                        "surface-tint": "#abc9ec",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "280px",
+                        "sidebar-collapsed": "72px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "stack-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "kpi-display": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "kpi-display": ["40px", { "lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Utilities */
+        .glass-panel {
+            background: rgba(30, 30, 32, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #abc9ec 0%, #e2b6ff 50%, #abc9ec 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-gradient-iridescent {
+            background: linear-gradient(135deg, rgba(171, 201, 236, 0.2) 0%, rgba(226, 182, 255, 0.2) 50%, rgba(171, 201, 236, 0.2) 100%);
+        }
+        .chart-area-fill {
+            background: linear-gradient(180deg, rgba(171, 201, 236, 0.3) 0%, rgba(226, 182, 255, 0.05) 70%, rgba(18, 19, 21, 0) 100%);
+        }
+        
+        /* Smooth anti-aliased SVG curves */
+        .smooth-curve {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex selection:bg-primary/30 selection:text-primary overflow-x-hidden">
+<!-- JSON Component: SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width transition-all duration-300 border-r border-white/5 bg-surface dark:bg-surface hidden md:flex flex-col py-6 z-50">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-[0_0_20px_rgba(171,201,236,0.3)]">
+<span class="material-symbols-outlined text-background font-bold">visibility</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface tracking-tight">Observatory</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase opacity-70">Enterprise Intelligence</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Active Tab: Observatory (Overview maps best here) -->
+<a class="flex items-center gap-4 bg-gradient-to-r from-primary/20 to-secondary/20 text-primary dark:text-primary rounded-full px-4 py-3 mx-2 border border-white/10 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-body-md text-body-md font-medium">Observatory</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-3 mx-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">hub</span>
+<span class="font-body-md text-body-md">Synthetics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-3 mx-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-3 mx-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">query_stats</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-3 mx-2 rounded-full hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="px-4 mt-auto flex flex-col gap-4">
+<button class="w-full bg-gradient-to-r from-primary to-secondary text-background font-body-md text-body-md font-medium py-3 rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(171,201,236,0.2)]">
+<span class="material-symbols-outlined text-sm">workspace_premium</span>
+                Upgrade to Pro
+            </button>
+<div class="flex flex-col gap-1 border-t border-white/5 pt-4">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 rounded-lg hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-body-md text-body-md text-[13px]">Documentation</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-on-surface-variant px-4 py-2 rounded-lg hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+<span class="font-body-md text-body-md text-[13px]">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full md:ml-sidebar-width min-h-screen flex flex-col relative">
+<!-- Ambient Background Glow -->
+<div class="absolute top-0 left-1/4 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute bottom-1/4 right-0 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+<!-- JSON Component: TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/5 flex justify-between items-center h-16 px-gutter">
+<!-- Left: Mobile Menu Trigger (hidden on md) & Context Title -->
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-6">
+<!-- Navigation Links -->
+<a class="font-label-sm text-label-sm text-primary font-bold border-b-2 border-primary pb-1 pt-1 opacity-70" href="#">Models</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity" href="#">Datasets</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface hover:opacity-80 transition-opacity" href="#">Evaluation</a>
+</div>
+</div>
+<!-- Right: Actions, Date Picker, Profile -->
+<div class="flex items-center gap-6">
+<!-- Date Range Picker Pill -->
+<button class="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high border border-white/5 hover:border-white/10 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_month</span>
+<span class="font-body-md text-body-md text-[13px] text-on-surface">Last 7 Days</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+<!-- Icon Actions -->
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border border-background"></span>
+</button>
+</div>
+<!-- Primary Action -->
+<button class="hidden lg:flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-on-surface hover:bg-surface-container transition-colors font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                    New Analysis
+                </button>
+<!-- Profile Avatar -->
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 hover:border-primary/50 cursor-pointer transition-colors">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A stylized, modern geometric user avatar with abstract blue and purple shapes in a dark minimal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQEm-X9xwgatpJjwbt6vSN3EEovMUuBbh6K29fbucRM7cIAWp2sjcJhxv9vWNtC4ZL_uRR6y1rXKMpgt9TfWKtX5cA4C6zl4L8Teci5otxv46sLuDvjpE1Lpc7LFc7loPgVKp2Gtmf2hiDp_nD6boecYfudocZTrR2cNsEmFQFMj_-i2xjCIaNnb1BPR3YoUBWoiE7LkkuO7fw-a3m3reLXBlLJiytz5ItotyoUfmUAq_NhAHzv8CL"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-gutter lg:p-8 flex-1 max-w-container-max mx-auto w-full flex flex-col gap-8">
+<!-- Page Title Area -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-semibold">PromptScope Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time telemetry and financial analysis for production LLMs.</p>
+</div>
+<!-- Contextual Actions -->
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-full border border-white/10 hover:bg-surface-container transition-colors flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[18px]">download</span> Export
+                    </button>
+</div>
+</div>
+<!-- KPI Row (Bento Grid Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- KPI 1: Requests -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-50"></div>
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Requests</p>
+<span class="material-symbols-outlined text-primary">data_usage</span>
+</div>
+<h3 class="font-kpi-display text-kpi-display text-on-surface mb-2 text-gradient">2.4M</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-[#4CAF50]/10 text-[#81C784] text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 12.5%
+                        </span>
+<span class="text-xs text-on-surface-variant">vs last period</span>
+</div>
+<!-- Minimal Sparkline -->
+<div class="absolute bottom-0 left-0 w-full h-12 opacity-30 pointer-events-none">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,30 L0,20 Q10,25 20,15 T40,25 T60,10 T80,20 T100,5 L100,30 Z" fill="url(#kpi-grad-1)"></path>
+<path d="M0,20 Q10,25 20,15 T40,25 T60,10 T80,20 T100,5" fill="none" stroke="#abc9ec" stroke-width="1.5"></path>
+<defs>
+<lineargradient id="kpi-grad-1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#abc9ec" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#abc9ec" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- KPI 2: Cost -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary to-transparent opacity-50"></div>
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Cost</p>
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<h3 class="font-kpi-display text-kpi-display text-on-surface mb-2">$1,240.50</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-[#F44336]/10 text-[#E57373] text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 4.2%
+                        </span>
+<span class="text-xs text-on-surface-variant">vs last period</span>
+</div>
+</div>
+<!-- KPI 3: Latency -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Avg Latency</p>
+<span class="material-symbols-outlined text-tertiary">speed</span>
+</div>
+<h3 class="font-kpi-display text-kpi-display text-on-surface mb-2">245<span class="text-2xl text-on-surface-variant">ms</span></h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-[#4CAF50]/10 text-[#81C784] text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_down</span> -12ms
+                        </span>
+</div>
+</div>
+<!-- KPI 4: Error Rate -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Error Rate</p>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<h3 class="font-kpi-display text-kpi-display text-on-surface mb-2">0.02<span class="text-2xl text-on-surface-variant">%</span></h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">horizontal_rule</span> Stable
+                        </span>
+</div>
+</div>
+</div>
+<!-- Main Chart Section -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col min-h-[400px] relative">
+<!-- Header -->
+<div class="flex justify-between items-center mb-8 z-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-medium">Token Usage over time</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Input vs Output token consumption</p>
+</div>
+<!-- Chart Controls -->
+<div class="flex bg-surface-container rounded-full p-1 border border-white/5">
+<button class="px-4 py-1.5 rounded-full bg-surface-bright text-on-surface text-sm shadow-sm">1H</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-sm">24H</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-sm">7D</button>
+</div>
+</div>
+<!-- Chart Canvas Container -->
+<div class="flex-1 relative w-full h-full mt-4">
+<!-- SVG Chart representation -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 300">
+<!-- Grid Lines -->
+<path d="M0,50 L1000,50 M0,125 L1000,125 M0,200 L1000,200 M0,275 L1000,275" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"></path>
+<!-- Area Fill -->
+<path class="chart-area-fill" d="M0,300 L0,200 C150,180 250,250 400,150 C550,50 700,180 850,100 C950,50 1000,120 1000,120 L1000,300 Z"></path>
+<!-- Smooth Curve Line -->
+<path class="smooth-curve" d="M0,200 C150,180 250,250 400,150 C550,50 700,180 850,100 C950,50 1000,120 1000,120" fill="none" stroke="url(#line-grad)" stroke-width="3"></path>
+<!-- Data Points (Interactive look) -->
+<circle cx="400" cy="150" fill="#1E1E20" r="4" stroke="#abc9ec" stroke-width="2"></circle>
+<circle cx="850" cy="100" fill="#1E1E20" r="4" stroke="#e2b6ff" stroke-width="2"></circle>
+<!-- Gradient Defs -->
+<defs>
+<lineargradient id="line-grad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#abc9ec"></stop>
+<stop offset="50%" stop-color="#e2b6ff"></stop>
+<stop offset="100%" stop-color="#00e5ff"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- X-Axis Labels (HTML absolute positioned for better text rendering) -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between text-xs text-on-surface-variant pt-2 transform translate-y-full">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
