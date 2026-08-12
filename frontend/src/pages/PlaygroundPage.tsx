@@ -3,6 +3,7 @@ import { useChatMutation } from '../hooks/useGateway';
 
 export default function PlaygroundPage() {
   const [prompt, setPrompt] = useState('');
+  const [selectedModel, setSelectedModel] = useState('gemini/gemini-2.5-flash');
   const [response, setResponse] = useState<string | null>(null);
   const chatMutation = useChatMutation();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -13,7 +14,7 @@ export default function PlaygroundPage() {
 
     chatMutation.mutate(
       {
-        model: 'gemini/gemini-2.5-flash',
+        model: selectedModel,
         messages: [{ role: 'user', content: prompt }],
         endpoint: '/playground',
       },
@@ -74,11 +75,18 @@ export default function PlaygroundPage() {
             
             {/* Right Actions */}
             <div className="flex items-center gap-2">
-              {/* Pro Dropdown */}
-              <button type="button" className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium text-on-surface-variant hover:bg-white/5 transition-colors">
-                Gemini 2.5 Pro
-                <span className="material-symbols-outlined text-[16px]">expand_more</span>
-              </button>
+              {/* Model Dropdown */}
+              <div className="relative hidden sm:flex items-center">
+                <select 
+                  value={selectedModel}
+                  onChange={(e) => setSelectedModel(e.target.value)}
+                  className="appearance-none outline-none items-center gap-1 pl-3 pr-8 py-1.5 rounded-full border border-white/10 text-xs font-medium text-on-surface-variant hover:bg-white/5 transition-colors bg-transparent cursor-pointer"
+                >
+                  <option value="gemini/gemini-2.5-flash" className="bg-surface text-on-surface">Gemini 2.5 Flash</option>
+                  <option value="groq/llama-3.1-8b-instant" className="bg-surface text-on-surface">Groq Llama 3.1 8B</option>
+                </select>
+                <span className="material-symbols-outlined text-[16px] absolute right-2 pointer-events-none text-on-surface-variant">expand_more</span>
+              </div>
               
               {/* Mic Button - Hide when typing */}
               {!prompt.trim() && (

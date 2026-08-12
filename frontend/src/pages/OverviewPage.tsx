@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   AreaChart,
@@ -13,17 +14,19 @@ import KPICard from '../components/KPICard';
 import LoadingSpinner, { ErrorMessage } from '../components/LoadingSpinner';
 
 export default function OverviewPage() {
-  const [dateStart] = useState('2026-08-05');
-  const [dateEnd] = useState('2026-08-11');
+  const [dateEnd] = useState(() => new Date().toISOString().split('T')[0]);
+  const [dateStart] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 7);
+    return d.toISOString().split('T')[0];
+  });
 
   const params = {
-    ...(dateStart && { date_start: `${dateStart}T00:00:00Z` }),
-    ...(dateEnd && { date_end: `${dateEnd}T23:59:59Z` }),
+    date_start: `${dateStart}T00:00:00Z`,
+    date_end: `${dateEnd}T23:59:59Z`,
   };
 
-  const { data, isLoading, isError } = useOverview(
-    Object.keys(params).length > 0 ? params : undefined
-  );
+  const { data, isLoading, isError } = useOverview(params);
 
   if (isLoading) return <LoadingSpinner />;
   if (isError || !data) return <ErrorMessage />;

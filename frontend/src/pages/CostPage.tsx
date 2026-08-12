@@ -53,8 +53,12 @@ const expensiveColumns: Column<ExpensiveRequest>[] = [
 ];
 
 export default function CostPage() {
-  const [dateStart] = useState('2026-08-05');
-  const [dateEnd] = useState('2026-08-11');
+  const [dateEnd] = useState(() => new Date().toISOString().split('T')[0]);
+  const [dateStart] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 7);
+    return d.toISOString().split('T')[0];
+  });
 
   const params = {
     ...(dateStart && { date_start: `${dateStart}T00:00:00Z` }),
